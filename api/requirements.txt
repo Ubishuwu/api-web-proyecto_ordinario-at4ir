@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sentence-transformers
+gensim
+scikit-learn
+numpy
+pandas
+pyarrow
+wordcloud
+matplotlib

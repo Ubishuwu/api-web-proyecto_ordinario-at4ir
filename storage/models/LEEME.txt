@@ -1,0 +1,11 @@
+Se debe copiar contenido de la carpeta "modelos_exportados/" que genera el notebook de colab. Los archivos deben ser:
+
+  word2vec.model
+  tfidf_vectorizer.pkl
+  emb_titulos.npy
+  emb_contenidos.npy
+  noticias_metadatos.parquet
+  noticias_metadatos.csv
+  config.json
+
+La API carga estos modelos en modo "solo lectura".

@@ -1,0 +1,42 @@
+services:
+
+  # API. Carga los modelos desde storage/models para solo lectura.
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: noticias-api
+    ports:
+      - "8000:8080"
+    volumes:
+      - ./storage/models:/app/models:ro      # aquí se cargan modelos generados en el colab
+      - hf-cache:/root/.cache/huggingface     # cache para el modelo de Sentence Transformer
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MODELS_DIR: "/app/models"
+      OMP_NUM_THREADS: "2"
+    restart: unless-stopped
+    networks:
+      - noticias-net
+
+  # Frontend para comunicarse con la API
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: noticias-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - noticias-net
+
+# Espacio de cache de Hugging Face (para no redescargar el modelo)
+volumes:
+  hf-cache:
+
+networks:
+  noticias-net:
+    driver: bridge
